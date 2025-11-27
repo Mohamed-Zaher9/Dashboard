@@ -1,0 +1,420 @@
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+  font-family: sans-serif;
+  color: white;
+}
+
+body {
+  display: flex;
+  min-height: 100vh;
+  background-color: #001;
+}
+
+.menu {
+  background-color: #123;
+  width: 60px;
+  height: 100vh;
+  padding: 20px 0;
+  transition: width 0.5s;
+  overflow: hidden;
+}
+
+.menu:hover {
+  width: 260px;
+}
+
+.menu ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  justify-content: space-between;
+}
+
+.menu ul li a {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 12px 20px;
+  color: white;
+  text-decoration: none;
+  transition: 0.3s;
+  border-radius: 8px;
+}
+
+.menu ul li a:hover,
+.active {
+  background-color: #ffffff55;
+}
+
+.profile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.img-box {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  border: 4px solid #00ffff;
+  box-shadow: 0 0 12px #00ffff, 0 0 25px rgba(0, 255, 255, 0.5) inset;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.img-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.4s ease;
+}
+
+.img-box:hover img {
+  transform: scale(1.1) rotateY(10deg) rotateX(5deg);
+}
+.img-box:hover {
+  box-shadow: 0 0 20px #00ffff, 0 0 35px rgba(0, 255, 255, 0.7) inset;
+}
+
+.profile h2 {
+  font-size: 18px;
+  color: #00ffff;
+  text-align: center;
+  text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.5);
+  transition: 0.4s;
+}
+.profile h2:hover {
+  color: #ffdd00;
+  transform: rotateY(15deg) rotateX(5deg) scale(1.1);
+  text-shadow: 0 0 20px #ffdd00;
+}
+
+.content {
+  flex: 1;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.title-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgb(4, 129, 255);
+  padding: 10px;
+  border-radius: 8px;
+}
+
+.data-info {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.data-info .box {
+  flex: 1 1 200px;
+  background-color: #123;
+  height: 150px;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.data-info .box:hover {
+  transform: scale(1.05) rotateY(10deg) rotateX(5deg);
+  box-shadow: 0 15px 30px rgba(0, 255, 255, 0.3);
+}
+
+.data-info .box i {
+  font-size: 40px;
+}
+.data-info .box .data {
+  text-align: center;
+}
+.data-info .box .data span {
+  font-size: 30px;
+}
+
+table {
+  width: 100%;
+  border-spacing: 8px;
+  text-align: center;
+}
+th,
+td {
+  border-radius: 12px;
+  padding: 10px;
+  transition: 0.3s;
+}
+th {
+  background-color: rgb(0, 128, 255);
+  cursor: pointer;
+}
+td {
+  background-color: #123;
+  cursor: pointer;
+}
+
+th:hover,
+td:hover {
+  transform: scale(1.05) rotateY(3deg);
+  box-shadow: 0 0 10px #00ffff;
+}
+
+.price {
+  background-color: rgba(0, 128, 0, 0.45);
+  padding: 5px;
+  border-radius: 6px;
+}
+.count {
+  background-color: rgba(255, 217, 0, 0.5);
+  padding: 5px;
+  border-radius: 6px;
+  color: black;
+}
+
+.menu {
+  background-color: #123;
+  width: 60px;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  transition: width 0.5s;
+  overflow: hidden;
+}
+
+.menu:hover {
+  width: 260px;
+}
+
+.menu ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  flex: 1; /* يملأ المساحة الكاملة */
+  justify-content: space-between; /* يوزع profile, links, log-out */
+  padding: 20px 0;
+  height: 100%;
+}
+
+.profile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0; /* profile لا ينكمش */
+}
+
+.profile h2 {
+  font-size: 18px;
+  color: #00ffff;
+  text-align: center;
+  margin-top: 8px;
+  text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.5);
+}
+
+.img-box {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  border: 4px solid #00ffff;
+  box-shadow: 0 0 12px #00ffff, 0 0 25px rgba(0, 255, 255, 0.5) inset;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.img-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.4s ease;
+}
+
+.img-box:hover img {
+  transform: scale(1.1) rotateY(10deg) rotateX(5deg);
+}
+.img-box:hover {
+  box-shadow: 0 0 20px #00ffff, 0 0 35px rgba(0, 255, 255, 0.7) inset;
+}
+
+.menu-links {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex-grow: 1; /* يستغل أي مساحة فارغة */
+  justify-content: center; /* يوسّط الروابط عمودياً */
+}
+
+.menu ul li a {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 12px 20px;
+  color: white;
+  text-decoration: none;
+  border-radius: 8px;
+  transition: 0.3s;
+}
+
+.menu ul li a:hover,
+.active {
+  background-color: #ffffff55;
+}
+
+.log-out {
+  display: flex;
+  justify-content: center;
+  flex-shrink: 0; /* لا ينكمش */
+  padding-bottom: 20px;
+}
+
+.log-out a {
+  background-color: #a00;
+  padding: 10px 15px;
+  border-radius: 8px;
+  width: 100%;
+  text-align: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* القاعدة العامة */
+.menu-btn {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 12px 20px;
+  color: white;
+  text-decoration: none;
+  border-radius: 8px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  transform-style: preserve-3d;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  z-index: 0;
+}
+
+/* Neon Pulse Glow خلف الزر */
+.menu-btn::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(45deg, #00ffff, #ffdd00, #ff00ff, #00ffff);
+  background-size: 400% 400%;
+  border-radius: 12px;
+  filter: blur(10px);
+  opacity: 0;
+  z-index: -1;
+  animation: neonPulse 3s linear infinite;
+}
+
+.menu-btn:hover::before {
+  opacity: 0.4;
+}
+
+/* Hover effect 3D + subtle shadow */
+.menu-btn:hover {
+  transform: rotateY(10deg) rotateX(5deg) scale(1.08);
+  box-shadow: 0 0 20px #00ffff, 0 0 40px #ffdd00 inset;
+}
+
+/* Glow متحرك تحت الاسم */
+.menu-btn span {
+  position: relative;
+  transition: color 0.3s ease;
+}
+
+.menu-btn span::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -4px;
+  transform: translateX(-50%);
+  width: 0;
+  height: 3px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #00ffff, #ffdd00, #ff00ff, #00ffff);
+  opacity: 0;
+  transition: all 0.3s ease;
+  animation: glowMove 3s linear infinite;
+}
+
+.menu-btn:hover span::after {
+  width: 100%;
+  opacity: 1;
+}
+
+/* Hover color للـ text */
+.menu-btn:hover span {
+  color: #00ffff;
+}
+
+/* Click Animation */
+@keyframes clickBtn {
+  0% {
+    transform: scale(1) rotateY(0) rotateX(0);
+  }
+  50% {
+    transform: scale(0.9) rotateY(5deg) rotateX(3deg);
+  }
+  100% {
+    transform: scale(1) rotateY(0) rotateX(0);
+  }
+}
+
+.menu-btn:active {
+  animation: clickBtn 0.3s forwards;
+}
+
+/* Neon Pulse animation */
+@keyframes neonPulse {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* Glow animation under text */
+@keyframes glowMove {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* Active button */
+.menu-btn.active {
+  background-color: rgba(255, 255, 255, 0.2);
+  box-shadow: 0 0 25px #00ffff, 0 0 50px #ffdd00 inset;
+}
